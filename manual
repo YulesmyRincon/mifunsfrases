@@ -1,0 +1,112 @@
+MANUAL DE USUARIO 
+1. Introducción
+La API de Frases Motivacionales es un servicio web alojado en Microsoft Azure Functions, diseñado para proporcionar frases motivacionales de forma automática mediante solicitudes HTTP.
+El usuario no necesita instalar software adicional ni tener conocimientos técnicos; basta con acceder a la URL del servicio para recibir una frase en formato JSON.
+2. Objetivo del Manual
+Explicar de manera clara y sencilla cómo utilizar la API desde un navegador, Postman o dentro de una aplicación, incluyendo interpretación de resultados y solución de errores.
+3 Requisitos del Usuario
+Para usar correctamente la API, el usuario debe contar con:
+•	Acceso a Internet.
+•	Un navegador web actualizado (Chrome, Edge, Firefox, Safari).
+•	La URL del servicio:
+http://localhost: http://localhost:7071/api/MiFuncion (cuando se ejecuta localmente)
+y posteriormente: 
+https://NOMBRE-FUNCTION.azurewebsites.net/api/Mifuncfrases (cuando esté publicada en Azure)
+4	Cómo acceder a la API
+Desde un navegador web
+1.	Abra su navegador (Chrome, Edge, Firefox, etc.).
+2.	En la barra de búsqueda, escriba la dirección del servicio:
+3.	http://localhost:7071/api/MiFuncion
+4.	Presione Enter.
+5.	En pantalla aparecerá un texto en formato JSON como el siguiente:
+{
+  "frase": "Hoy es un buen día para comenzar."
+}
+Esto indica que la API ha funcionado correctamente.
+
+5	Desde Postman
+Esta herramienta es ideal para pruebas más técnicas.
+http://localhost:7071/api/MiFuncion
+1.	Abra Postman.
+2.	Haga clic en New Request.
+3.	Seleccione el método GET.
+4.	Pegue la URL:
+Presione Send.
+Verá la respuesta JSON generada por la API.
+6 Integración desde una aplicación web
+Los desarrolladores pueden consumir la API usando código JavaScript como el siguiente:
+fetch("http:// http://localhost:7071/api/MiFuncion ")
+ .then(res => res.json())
+ .then(data => {
+      console.log("Frase motivacional:", data.frase);
+  });
+El sistema devuelve siempre un objeto con una frase aleatoria
+7	Funcionamiento del Servicio
+Cada vez que el usuario realiza una petición:
+1.	Azure Functions recibe la solicitud HTTP.
+2.	La función selecciona una frase al azar de una lista predefinida.
+3.	Devuelve la frase en formato JSON.
+No requiere autenticación, contraseñas ni permisos especiales.
+•	8. Interpretación de la Respuesta
+La API responde con un único campo:
+Campo	Descripción
+frase	                              Contiene la frase motivacional generada
+Ejemplo:
+{
+  "frase": "Cree en ti y todo será posible."
+}
+9 Posibles Errores y Soluciones
+•	Error CORS
+Mensaje: "Blocked by CORS policy"
+Causa: El frontend no tiene permisos.
+Solución: En local.settings.json agregar:
+"Host": { "CORS": "*" }
+Reiniciar con func start.
+•	Error 404 – scripts.js no carga
+Mensaje: Cannot GET /scripts.js
+Causa: El archivo no está donde debe.
+Solución: scripts.js debe estar en la misma carpeta que index.html.
+•	Error 500 en Azure Function
+Causa: Falta el parámetro categoria.
+Solución: Probar en navegador:
+http://localhost:7071/api/FrasesFunction?categoria=motivacion
+•	Live Server no carga botones
+Causa: Abriste la carpeta incorrecta.
+Solución: Abrir solo la carpeta frontend , "Open with Live Server".
+•	Error con template strings
+Mensaje: Unexpected token $
+Causa: Comillas mal usadas.
+Solución:
+
+const url = ${FUNCTION_URL}?categoria=${categoria};
+
+•	Error JSON
+Mensaje: Unexpected token <
+Causa: La función devolvió HTML en vez de JSON.
+Solución: Asegurar:
+headers: { "Content-Type": "application/json" }
+•	Postman no recibe categoría
+Causa: Falta el query string.
+Solución:
+GET /api/FrasesFunction?categoria=amor_propio
+10 Buenas Prácticas de Uso
+•	Asegurarse de escribir correctamente la URL.
+•	Evitar realizar múltiples solicitudes muy seguidas.
+•	Mantener acceso a Internet estable.
+•	Si se integra en otra aplicación, manejar errores en las solicitudes.
+
+11 Información del Desarrollador
+Proyecto realizado por:
+Ana Yulesmy Rincón
+
+
+•	CONCLUSIONES 
+El uso de Azure Functions en modo local permitió simular de manera fiel el comportamiento de una API serverless, sin necesidad de infraestructura en la nube. Esto facilitó el desarrollo y las pruebas del proyecto, asegurando una comunicación efectiva entre el frontend y el backend mediante el endpoint local generado automáticamente por la herramienta.
+
+
+
+
+
+
+
+
